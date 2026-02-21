@@ -1,0 +1,3 @@
+./payment_proofs/*
+.env
+*.db
