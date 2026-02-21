@@ -4,9 +4,9 @@ services:
     container_name: dachabot
     restart: unless-stopped
     env_file:
-      - ${HOST_ENV_FILE:-./deploy/env/.env}
+      - /data/env/.env
     environment:
       DB_PATH: /data/readings.db
       PAYMENT_DIR: /data/payment_proofs
     volumes:
-      - ${HOST_DATA_DIR:-./deploy/data}:/data
+      - /opt/DACHA/volume/:/data
