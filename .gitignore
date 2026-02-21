@@ -1,3 +1,4 @@
 payment_proofs/*
 .env
 *.db
+.venv
