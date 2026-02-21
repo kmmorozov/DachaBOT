@@ -17,8 +17,8 @@ from telegram.ext import (
     filters,
 )
 
-DB_PATH = Path("readings.db")
-PAYMENT_DIR = Path("payment_proofs")
+DB_PATH = Path(os.getenv("DB_PATH", "readings.db"))
+PAYMENT_DIR = Path(os.getenv("PAYMENT_DIR", "payment_proofs"))
 (
     STATE_PLOT,
     STATE_M1_START,
@@ -69,6 +69,8 @@ def get_tariffs() -> tuple[float, float]:
 
 
 def init_db() -> None:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    PAYMENT_DIR.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB_PATH) as conn:
         conn.execute(
             """
